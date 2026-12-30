@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ByTIC\Controllers\Behaviors\Models;
 
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Records\AbstractModels\Record;
 use Nip\Utility\Arr;
 use Nip\Utility\Url;
@@ -26,6 +27,7 @@ trait HasAfterActions
     /**
      * @param Record $item
      */
+    #[NotAnAction]
     public function addRedirect($item)
     {
         $this->afterActionRedirect('add', $item);
@@ -34,6 +36,7 @@ trait HasAfterActions
     /**
      * @param Record $item
      */
+    #[NotAnAction]
     public function duplicateRedirect($item)
     {
         $this->afterActionRedirect('duplicate', $item);

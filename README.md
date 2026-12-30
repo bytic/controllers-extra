@@ -15,3 +15,9 @@
 #### Inspiration
 * https://github.com/KnpLabs/ControllerBehavior
 * https://github.com/mmoreram/ControllerExtraBundle
+
+## Requests from other sites
+
+`delete`, `activate`, `deactivate`, `duplicate`, `inplace`, `uploadFile`, `order` and the status changes
+refuse requests that another site starts, with a 403. If you write such an action yourself, or replace one of
+these, call `$this->denyCrossSiteRequest()` first (trait `BlocksCrossSiteRequests`).

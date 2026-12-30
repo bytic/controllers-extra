@@ -2,10 +2,11 @@
 
 namespace ByTIC\Controllers\Behaviors\Models;
 
-use Nip\Records\AbstractModels\Record;
-use Nip\Records\AbstractModels\RecordManager;
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Controllers\Controller;
 use Nip\Http\Request;
+use Nip\Records\AbstractModels\Record;
+use Nip\Records\AbstractModels\RecordManager;
 
 /**
  * Class HasModelFinder
@@ -19,6 +20,7 @@ trait HasModelFinder
      * @param bool $key
      * @return Record|null
      */
+    #[NotAnAction]
     public function getModelFromRequest($key = false)
     {
         $requestKey = 'model-' . $this->getModelManager()->getTable();
@@ -123,6 +125,7 @@ trait HasModelFinder
      * @param $item
      * @return bool
      */
+    #[NotAnAction]
     public function checkItemResult($item)
     {
         $manager = $this->getModelManager();

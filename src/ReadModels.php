@@ -2,6 +2,7 @@
 
 namespace ByTIC\Controllers\Behaviors;
 
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Database\Query\Select as SelectQuery;
 use Nip\Records\Collections\Collection;
 use Nip\Records\Record;
@@ -72,6 +73,7 @@ trait ReadModels
     /**
      * @param bool $parent
      */
+    #[NotAnAction]
     public function setClassBreadcrumbs($parent = false)
     {
         $this->getView()->Breadcrumbs()->addItem(
@@ -84,6 +86,7 @@ trait ReadModels
     /**
      * @param bool|Record $item
      */
+    #[NotAnAction]
     public function setItemBreadcrumbs($item = false)
     {
         $item = $item ? $item : $this->item;

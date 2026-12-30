@@ -3,6 +3,7 @@
 namespace ByTIC\Controllers\Behaviors;
 
 //use ByTIC\Controllers\AbstractControllerTrait;
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip_Record_Paginator as RecordPaginator;
 
 /**
@@ -12,7 +13,7 @@ use Nip_Record_Paginator as RecordPaginator;
  */
 trait HasRecordPaginator
 {
-//    use AbstractControllerTrait;
+    //    use AbstractControllerTrait;
 
     /**
      * Record Paginator Object
@@ -26,6 +27,7 @@ trait HasRecordPaginator
      *
      * @return RecordPaginator
      */
+    #[NotAnAction]
     public function getRecordPaginator()
     {
         if ($this->paginator === null) {
@@ -40,6 +42,7 @@ trait HasRecordPaginator
      *
      * @return void
      */
+    #[NotAnAction]
     public function initRecordPaginator()
     {
         $this->setRecordPaginator($this->newRecordPaginator());
@@ -53,6 +56,7 @@ trait HasRecordPaginator
      *
      * @return \ByTIC\Common\Controllers\Traits\HasRecordPaginator
      */
+    #[NotAnAction]
     public function setRecordPaginator($paginator)
     {
         $this->paginator = $paginator;
@@ -65,6 +69,7 @@ trait HasRecordPaginator
      *
      * @return RecordPaginator
      */
+    #[NotAnAction]
     public function newRecordPaginator()
     {
         return new \Nip_Record_Paginator();
@@ -75,6 +80,7 @@ trait HasRecordPaginator
      *
      * @return void
      */
+    #[NotAnAction]
     public function prepareRecordPaginator()
     {
         $page = $this->getRequest()->get('page', 1);

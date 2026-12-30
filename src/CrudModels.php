@@ -3,6 +3,7 @@
 namespace ByTIC\Controllers\Behaviors;
 
 use ByTIC\Common\Records\Traits\Media\Files\RecordTrait as HasFilesRecordTrait;
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Records\AbstractModels\Record;
 use Nip\Records\AbstractModels\RecordManager;
 use Nip\Request;
@@ -23,6 +24,7 @@ use Nip_Form_Model as Form;
  */
 trait CrudModels
 {
+    use BlocksCrossSiteRequests;
     use HasRecordPaginator;
     use Models\HasModelLister;
     use Models\HasAfterActions;
@@ -95,6 +97,7 @@ trait CrudModels
     /**
      * @return \ByTIC\Common\Records\Record
      */
+    #[NotAnAction]
     public function addNewModel()
     {
         $item = isset($this->item) ? $this->item : $this->newModel();
@@ -105,6 +108,7 @@ trait CrudModels
     /**
      * @return \Nip\Records\AbstractModels\Record
      */
+    #[NotAnAction]
     public function newModel()
     {
         return $this->getModelManager()->getNew();
@@ -114,6 +118,7 @@ trait CrudModels
      * @param Record $item
      * @return mixed
      */
+    #[NotAnAction]
     public function addGetForm($item)
     {
         if (isset($this->form)) {
@@ -172,6 +177,7 @@ trait CrudModels
     /**
      * @param bool|Record $item
      */
+    #[NotAnAction]
     public function setItemBreadcrumbs($item = false)
     {
         $item = $item ? $item : $this->getModelFromRequest();
@@ -212,6 +218,7 @@ trait CrudModels
      */
     public function duplicate()
     {
+        $this->denyCrossSiteRequest();
         $item = $this->initExistingItem();
 
         $item->duplicate();
@@ -220,6 +227,7 @@ trait CrudModels
 
     public function delete()
     {
+        $this->denyCrossSiteRequest();
         $item = $this->initExistingItem();
 
         $item->delete();
@@ -228,6 +236,7 @@ trait CrudModels
 
     public function activate()
     {
+        $this->denyCrossSiteRequest();
         $item = $this->initExistingItem();
 
         $item->activate();
@@ -236,6 +245,7 @@ trait CrudModels
 
     public function deactivate()
     {
+        $this->denyCrossSiteRequest();
         $item = $this->initExistingItem();
 
         $item->deactivate();
@@ -244,6 +254,7 @@ trait CrudModels
 
     public function inplace()
     {
+        $this->denyCrossSiteRequest();
         $item = $this->initExistingItem();
 
         $pk = $this->getModelManager()->getPrimaryKey();
@@ -273,6 +284,7 @@ trait CrudModels
 
     public function uploadFile()
     {
+        $this->denyCrossSiteRequest();
         $record = $this->initExistingItem();
 
         $file = $record->uploadFile($_FILES['Filedata']);
@@ -324,6 +336,7 @@ trait CrudModels
     /**
      * @param bool $parent
      */
+    #[NotAnAction]
     public function setClassBreadcrumbs($parent = false)
     {
         $this->getView()->Breadcrumbs()->addItem(
