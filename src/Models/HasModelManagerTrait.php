@@ -2,6 +2,7 @@
 
 namespace ByTIC\Controllers\Behaviors\Models;
 
+use Nip\Controllers\Attributes\NotAnAction;
 use Exception;
 use Nip\Records\AbstractModels\RecordManager;
 use Nip\Records\Locator\ModelLocator;
@@ -69,6 +70,7 @@ trait HasModelManagerTrait
      *
      * @return null|string
      */
+    #[NotAnAction]
     public function getModel()
     {
         if ($this->model === null) {
@@ -85,6 +87,7 @@ trait HasModelManagerTrait
      *
      * @return void
      */
+    #[NotAnAction]
     public function setModel($model)
     {
         $this->model = $model;

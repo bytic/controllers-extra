@@ -2,6 +2,7 @@
 
 namespace ByTIC\Controllers\Behaviors;
 
+use Nip\Controllers\Attributes\NotAnAction;
 use ByTIC\Records\Behaviors\HasForms\HasFormsRecordTrait;
 use Nip_Form_Model as Form;
 
@@ -47,6 +48,7 @@ trait HasForms
      * @param null $action
      * @return Form
      */
+    #[NotAnAction]
     public function getModelForm($model, $action = null)
     {
         $action = $action ?? $this->getAction();

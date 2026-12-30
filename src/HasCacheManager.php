@@ -2,6 +2,7 @@
 
 namespace ByTIC\Controllers\Behaviors;
 
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Cache\Manager as CacheManager;
 
 trait HasCacheManager
@@ -14,6 +15,7 @@ trait HasCacheManager
     /**
      * @return CacheManager
      */
+    #[NotAnAction]
     public function getCacheManager()
     {
         if ($this->_cacheManager == null) {

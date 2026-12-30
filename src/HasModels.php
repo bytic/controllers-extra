@@ -2,6 +2,7 @@
 
 namespace ByTIC\Controllers\Behaviors;
 
+use Nip\Controllers\Attributes\NotAnAction;
 use ByTIC\Controllers\Behaviors\Models\HasModelFinder;
 use ByTIC\Controllers\Behaviors\Models\HasModelManagerTrait;
 use Nip\Dispatcher\Dispatcher;
@@ -27,6 +28,7 @@ trait HasModels
      *
      * @return string
      */
+    #[NotAnAction]
     public function getModelNamespace()
     {
         return $this->getRootNamespace() . 'Models\\';

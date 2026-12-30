@@ -2,6 +2,7 @@
 
 namespace ByTIC\Controllers\Behaviors;
 
+use Nip\Controllers\Attributes\NotAnAction;
 use ByTIC\Common\Records\Traits\HasStatus\RecordsTrait as HasStatusRecordsTrait;
 use ByTIC\Common\Records\Traits\HasStatus\RecordTrait;
 use ByTIC\Common\Records\Traits\I18n\RecordsTrait as I18nRecordsTrait;
@@ -18,9 +19,11 @@ use Nip\View;
  */
 trait HasSmartProperty
 {
+    use BlocksCrossSiteRequests;
     /**
      * @param $name
      */
+    #[NotAnAction]
     public function initViewProperty($name)
     {
         $definitionName = $this->getSmartPropertyDefinitionName($name);
@@ -50,6 +53,7 @@ trait HasSmartProperty
      */
     protected function doChangeSmartProperty($name)
     {
+        $this->denyCrossSiteRequest();
         $item = $this->getModelFromRequest();
         $definitionName = $this->getSmartPropertyDefinitionName($name);
         $value = $_GET[$name];
@@ -82,6 +86,7 @@ trait HasSmartProperty
      * @param string $name
      * @param Record $item
      */
+    #[NotAnAction]
     public function changeSmartPropertyRedirect($name, $item)
     {
         $redirect = $_SERVER['HTTP_REFERER'] ? $_SERVER['HTTP_REFERER'] : $item->getURL();

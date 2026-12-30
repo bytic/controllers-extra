@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ByTIC\Controllers\Behaviors\Async;
 
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Http\Response\JsonResponse;
 
 /**
@@ -127,6 +128,7 @@ trait ResponseTrait
      * @param $message
      * @param array $params
      */
+    #[NotAnAction]
     public function sendSuccess($message, $params = [])
     {
         $this->sendResponseMessage('success', $message, $params);
@@ -137,6 +139,7 @@ trait ResponseTrait
      * @param $message
      * @param array $params
      */
+    #[NotAnAction]
     public function sendResponseMessage($type, $message, $params = [])
     {
         $response = $params;
@@ -150,6 +153,7 @@ trait ResponseTrait
     /**
      * @param array $values
      */
+    #[NotAnAction]
     public function setResponseValues($values)
     {
         $this->response_values = $values;
@@ -159,6 +163,7 @@ trait ResponseTrait
      * @param $message
      * @param array $params
      */
+    #[NotAnAction]
     public function sendError($message, $params = [])
     {
         $this->sendResponseMessage('error', $message, $params);

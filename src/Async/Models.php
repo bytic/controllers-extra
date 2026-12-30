@@ -11,8 +11,10 @@ use Nip\Records\RecordManager;
  */
 trait Models
 {
+    use \ByTIC\Controllers\Behaviors\BlocksCrossSiteRequests;
     public function order()
     {
+        $this->denyCrossSiteRequest();
         $orderString = $this->getRequest()->request->get('order');
         $orderName = $this->getRequest()->request->get('name', 'item');
         parse_str($orderString, $order);
