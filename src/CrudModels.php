@@ -90,7 +90,7 @@ trait CrudModels
         $this->getView()->Breadcrumbs()
             ->addItem($this->getModelManager()->getLabel('add'));
 
-        $this->getView()->TinyMCE()->setEnabled();
+        $this->enableTextEditor();
         $this->getView()->append('section', '.add');
     }
 
@@ -146,10 +146,27 @@ trait CrudModels
         $this->getView()->set('title', $record->getName());
 
         $this->getView()->append('section', ".view");
-        $this->getView()->TinyMCE()->setEnabled();
+        $this->enableTextEditor();
 
         $this->setItemBreadcrumbs();
         $this->postView();
+    }
+
+    /**
+     * Turns on the TinyMCE editor, if the application has the view helper for it.
+     */
+    protected function enableTextEditor(): void
+    {
+        $view = $this->getView();
+        if (
+            method_exists($view, 'doesFunctionExist')
+            && !$view->doesFunctionExist('TinyMCE')
+            && !$view->hasHelper('TinyMCE')
+        ) {
+            return;
+        }
+
+        $view->TinyMCE()->setEnabled();
     }
 
     /**
@@ -206,7 +223,7 @@ trait CrudModels
         $this->getView()->set('title', $record->getName());
 
         $this->getView()->append('section', ".edit");
-        $this->getView()->TinyMCE()->setEnabled();
+        $this->enableTextEditor();
 
         $this->setItemBreadcrumbs();
     }
