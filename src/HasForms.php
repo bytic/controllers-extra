@@ -2,8 +2,8 @@
 
 namespace ByTIC\Controllers\Behaviors;
 
-use Nip\Controllers\Attributes\NotAnAction;
 use ByTIC\Records\Behaviors\HasForms\HasFormsRecordTrait;
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip_Form_Model as Form;
 
 /**

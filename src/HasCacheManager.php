@@ -2,8 +2,8 @@
 
 namespace ByTIC\Controllers\Behaviors;
 
-use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Cache\Manager as CacheManager;
+use Nip\Controllers\Attributes\NotAnAction;
 
 trait HasCacheManager
 {

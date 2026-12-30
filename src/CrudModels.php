@@ -2,8 +2,8 @@
 
 namespace ByTIC\Controllers\Behaviors;
 
-use Nip\Controllers\Attributes\NotAnAction;
 use ByTIC\Common\Records\Traits\Media\Files\RecordTrait as HasFilesRecordTrait;
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Records\AbstractModels\Record;
 use Nip\Records\AbstractModels\RecordManager;
 use Nip\Request;

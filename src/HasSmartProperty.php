@@ -2,10 +2,10 @@
 
 namespace ByTIC\Controllers\Behaviors;
 
-use Nip\Controllers\Attributes\NotAnAction;
 use ByTIC\Common\Records\Traits\HasStatus\RecordsTrait as HasStatusRecordsTrait;
 use ByTIC\Common\Records\Traits\HasStatus\RecordTrait;
 use ByTIC\Common\Records\Traits\I18n\RecordsTrait as I18nRecordsTrait;
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Records\AbstractModels\Record;
 use Nip\Records\AbstractModels\RecordManager;
 use Nip\View;

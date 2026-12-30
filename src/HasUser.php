@@ -2,9 +2,9 @@
 
 namespace ByTIC\Controllers\Behaviors;
 
-use Nip\Controllers\Attributes\NotAnAction;
 use ByTIC\Common\Application\Models\Users\Traits\AbstractUsersTrait as Users;
 use ByTIC\Common\Application\Models\Users\Traits\AbstractUserTrait as User;
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Records\Locator\ModelLocator;
 
 /**

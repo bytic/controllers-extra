@@ -13,7 +13,7 @@ use Nip_Record_Paginator as RecordPaginator;
  */
 trait HasRecordPaginator
 {
-//    use AbstractControllerTrait;
+    //    use AbstractControllerTrait;
 
     /**
      * Record Paginator Object

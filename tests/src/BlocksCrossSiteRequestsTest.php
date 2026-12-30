@@ -19,7 +19,7 @@ class BlocksCrossSiteRequestsTest extends AbstractTest
         $_SERVER = $headers + $_SERVER;
 
         // The record is asked for only after the check
-        $controller = new class() extends CrudController {
+        $controller = new class () extends CrudController {
             protected function initExistingItem()
             {
                 throw new \LogicException('reached');
@@ -44,7 +44,7 @@ class BlocksCrossSiteRequestsTest extends AbstractTest
 
     public function test_traits_can_be_combined()
     {
-        $controller = new class() extends CrudController {
+        $controller = new class () extends CrudController {
             use \ByTIC\Controllers\Behaviors\HasStatus;
             use \ByTIC\Controllers\Behaviors\Async\Models;
 

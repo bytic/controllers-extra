@@ -3,10 +3,10 @@
 namespace ByTIC\Controllers\Behaviors\Models;
 
 use Nip\Controllers\Attributes\NotAnAction;
-use Nip\Records\AbstractModels\Record;
-use Nip\Records\AbstractModels\RecordManager;
 use Nip\Controllers\Controller;
 use Nip\Http\Request;
+use Nip\Records\AbstractModels\Record;
+use Nip\Records\AbstractModels\RecordManager;
 
 /**
  * Class HasModelFinder

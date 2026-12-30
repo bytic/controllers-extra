@@ -2,8 +2,8 @@
 
 namespace ByTIC\Controllers\Behaviors\Models;
 
-use Nip\Controllers\Attributes\NotAnAction;
 use Exception;
+use Nip\Controllers\Attributes\NotAnAction;
 use Nip\Records\AbstractModels\RecordManager;
 use Nip\Records\Locator\ModelLocator;
 
